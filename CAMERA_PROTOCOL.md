@@ -1,0 +1,26 @@
+# Camera protocol
+
+The target is the original Fujifilm X-T30. Its playback menu documents both Wireless Communication and PC AutoSave. Use the actual camera-side sequence in [README.md](README.md) to start each workflow.
+
+| Mode | Implementation | Evidence |
+| --- | --- | --- |
+| Camera-hosted Wi-Fi | libfuji Camera Remote transport, selective object browsing, metadata and originals exposed by that session | Swift-to-C bridge, fragmented TCP handshake, PTP metadata and file list exercised on loopback. A physical X-T30 is needed to verify JPEG/MOV availability. |
+| PC AutoSave | LAN registration and camera-initiated discovery, followed by a libfuji PTP session. FujiSync browses the object range exposed to the registered importer and applies filters before requesting bytes. | Registration plus byte-for-byte JPEG/RAF import exercised on loopback. A physical X-T30 is needed to verify which objects its firmware exposes. |
+| Bluetooth LE | On-demand advertisement scanning through CoreBluetooth. Displays a nearby candidate in settings independently of transfer status. | Advisory discovery only. Pairing and Wi-Fi handoff remain experimental and are absent from this release. |
+| USB Card Reader | Optional future fallback | libgphoto2 identifies the original X-T30 at USB VID/PID `04cb:02e3`. Its source does not establish X-T30 wireless tethering support. |
+| Camera-selected push | Required only when the camera exposes push rather than a browsable session | Reported as unsupported if negotiated. Use the browsing option or PC AutoSave. FujiSync does not acknowledge camera-selected files as received. |
+
+## Upstream research
+
+- libfuji uses a Fujifilm init exchange followed by USB-style PTP containers over TCP. Its Camera Remote path uses `FUJI_PTP_IP` (`192.168.0.1`) and `FUJI_CMD_IP_PORT` (`55740`). FujiSync uses the camera access point by default, with a manual IPv4 override. A local route only marks a candidate. The app enters **Connected** after `fuji_setup` opens and configures a session. The method is confirmed in [libfuji’s Fudge module](https://github.com/petabyt/libfuji/blob/59034fb7aa26a7a62f9c20e2f5f9442454753c1f/lib/module.c) and corroborated by [libgphoto2’s Fujifilm IP transport](https://github.com/gphoto/libgphoto2/blob/ca8bf2e9a65548d2245c691dd3f0d6455bd86d36/camlibs/ptp2/fujiptpip.c).
+- PC AutoSave is initiated on the camera. It broadcasts registration or import announcements on UDP `51542` or `51541`. The client notifies the camera on TCP `51540` and accepts its reply on the corresponding discovery port before opening the Fujifilm session. Registration opens for two minutes after **Register for PC AutoSave**. Camera and Mac must be on the same IPv4 network and peer isolation must be off. The LAN name assigned by FujiSync is stored locally. Close Fujifilm PC AutoSave and other software using the same ports before testing. [Upstream PC AutoSave handshake](https://github.com/petabyt/libfuji/blob/59034fb7aa26a7a62f9c20e2f5f9442454753c1f/docs/autosave.md).
+- For browseable sessions, libfuji obtains the object count from the camera, maps its gallery indexes to handles and requests object metadata. For image transfer it uses `GetPartialObject` in up-to-1 MiB chunks and requests original sizes. FujiSync rejects inconsistent byte counts and basic file signatures, then hashes the bytes without converting them. The camera-hosted mode may omit RAW even with resizing disabled. Upstream describes broader RAF access through PC AutoSave. [libfuji transport overview](https://github.com/petabyt/libfuji/blob/59034fb7aa26a7a62f9c20e2f5f9442454753c1f/docs/dev.md), [gallery and transfer source](https://github.com/petabyt/libfuji/blob/59034fb7aa26a7a62f9c20e2f5f9442454753c1f/lib/fuji.c).
+- Bluetooth can advertise a Fujifilm pairing service and newer XApp-specific services. The upstream module’s GATT setup, token handling and Wi-Fi trigger vary by firmware and generation. FujiSync reads advertisements only. It does not store a BLE token or change the camera’s pairing settings. [libfuji Bluetooth implementation](https://github.com/petabyt/libfuji/blob/59034fb7aa26a7a62f9c20e2f5f9442454753c1f/lib/bluetooth.c), [Fudge’s scope](https://github.com/petabyt/fudge/tree/7454fed3b1e0fe999ea53f4451013e9d43d7ca6a), [Fujifilm’s wireless guide](https://fujifilm-dsc.com/en/manual/x-t30/connections/wireless/index.html).
+
+## Physical validation checklist
+
+- Record the model and camera firmware, then verify both Wi-Fi workflows independently with JPEG+RAF, a short video and a protected photo.
+- For each successful mode, compare names, media types, byte counts and SHA-256 with the SD card. Record formats missing from the browse list.
+- Verify that today’s files match after setting the camera timezone. Test a file near midnight, a different day and a custom folder pattern.
+- Disconnect Wi-Fi during a large file. Verify that only complete files appear in their final directories, then re-enable the camera mode. PC AutoSave may require restarting PC AutoSave on the camera before a new LAN session can begin.
+- Enable automatic import after registration, start the next camera session and check history and notifications. Repeat with no added images to verify that no new originals are written.

@@ -1,0 +1,2 @@
+# The pinned third-party sources retain their original formatting.
+Sources/CFuji/vendor/** -whitespace

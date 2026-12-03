@@ -1,0 +1,338 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		28D8511EA7D3329E721A6EE9 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFC6818FD576DF150DA72E55 /* AppModel.swift */; };
+		35D44DBCBC098C19A128F0FA /* FujiCore in Frameworks */ = {isa = PBXBuildFile; productRef = 95E06EA8000877BA536B0CD1 /* FujiCore */; };
+		7EFB44AAD923B3E00342E6D0 /* BluetoothScout.swift in Sources */ = {isa = PBXBuildFile; fileRef = D154716C90D9586A8047077E /* BluetoothScout.swift */; };
+		89154B3A59F059499A781B32 /* FujiSyncApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9782FFA3F50B2BCE460ED2B7 /* FujiSyncApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		060BAE45BB8F4E8B1E21E895 /* FujiSync.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FujiSync.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2BBCA3F08DC7B98F2050B66E /* fujisync */ = {isa = PBXFileReference; lastKnownFileType = folder; name = fujisync; path = .; sourceTree = SOURCE_ROOT; };
+		9782FFA3F50B2BCE460ED2B7 /* FujiSyncApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FujiSyncApp.swift; sourceTree = "<group>"; };
+		D154716C90D9586A8047077E /* BluetoothScout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothScout.swift; sourceTree = "<group>"; };
+		FFC6818FD576DF150DA72E55 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		545314F396E6AE0C77E885FD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				35D44DBCBC098C19A128F0FA /* FujiCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0297817804D5F06A731E5163 = {
+			isa = PBXGroup;
+			children = (
+				1C7B1D7D2EDAF51B2A29E6E8 /* FujiSyncApp */,
+				8D2038F788B950EB74A13CAE /* Packages */,
+				89418E630CCE4763A43756AE /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1C7B1D7D2EDAF51B2A29E6E8 /* FujiSyncApp */ = {
+			isa = PBXGroup;
+			children = (
+				FFC6818FD576DF150DA72E55 /* AppModel.swift */,
+				D154716C90D9586A8047077E /* BluetoothScout.swift */,
+				9782FFA3F50B2BCE460ED2B7 /* FujiSyncApp.swift */,
+			);
+			name = FujiSyncApp;
+			path = Sources/FujiSyncApp;
+			sourceTree = "<group>";
+		};
+		89418E630CCE4763A43756AE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				060BAE45BB8F4E8B1E21E895 /* FujiSync.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8D2038F788B950EB74A13CAE /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				2BBCA3F08DC7B98F2050B66E /* fujisync */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B3FB68BA82D97E09D53A4F88 /* FujiSync */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 11E8CF3AC37B881ABC7DAE67 /* Build configuration list for PBXNativeTarget "FujiSync" */;
+			buildPhases = (
+				5F1E2128834107445A025C9F /* Sources */,
+				545314F396E6AE0C77E885FD /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FujiSync;
+			packageProductDependencies = (
+				95E06EA8000877BA536B0CD1 /* FujiCore */,
+			);
+			productName = FujiSync;
+			productReference = 060BAE45BB8F4E8B1E21E895 /* FujiSync.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D22BAA4EE22CB2C5663D5E59 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 869D2EEFEB48104C7AD86C34 /* Build configuration list for PBXProject "FujiSync" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 0297817804D5F06A731E5163;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				FDF195A3DD7F83417D1202F9 /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 89418E630CCE4763A43756AE /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B3FB68BA82D97E09D53A4F88 /* FujiSync */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5F1E2128834107445A025C9F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				28D8511EA7D3329E721A6EE9 /* AppModel.swift in Sources */,
+				7EFB44AAD923B3E00342E6D0 /* BluetoothScout.swift in Sources */,
+				89154B3A59F059499A781B32 /* FujiSyncApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		682115B25444AF8A90024906 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kunin.fujisync;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		9EF7184EB6D4B4E3896CA6B9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A0D5E797ACD2B7998B817D05 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kunin.fujisync;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		C3C7D18F40A1E201EB183730 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		11E8CF3AC37B881ABC7DAE67 /* Build configuration list for PBXNativeTarget "FujiSync" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				682115B25444AF8A90024906 /* Debug */,
+				A0D5E797ACD2B7998B817D05 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		869D2EEFEB48104C7AD86C34 /* Build configuration list for PBXProject "FujiSync" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C3C7D18F40A1E201EB183730 /* Debug */,
+				9EF7184EB6D4B4E3896CA6B9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		FDF195A3DD7F83417D1202F9 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		95E06EA8000877BA536B0CD1 /* FujiCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FujiCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = D22BAA4EE22CB2C5663D5E59 /* Project object */;
+}
